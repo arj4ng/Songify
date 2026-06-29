@@ -37,7 +37,7 @@ object DataSource {
             album = "Led Zeppelin IV",
             duration = "8:02",
             genre = "Rock",
-            imageResource = R.drawable.user_pic
+            imageResource = R.drawable.stairway_to_heaven
         ),
 
         // Pop Song für gemischte Liste
@@ -48,7 +48,7 @@ object DataSource {
             album = "Thriller",
             duration = "4:54",
             genre = "Pop",
-            imageResource = R.drawable.user_pic
+            imageResource = R.drawable.billie_jean
         ),
 
         // Langer Rock Song für Player
@@ -59,7 +59,7 @@ object DataSource {
             album = "A Night at the Opera",
             duration = "5:55",
             genre = "Rock",
-            imageResource = R.drawable.user_pic
+            imageResource = R.drawable.bohemian_rhapsody
         ),
 
         // Hip Hop Song für Suche
@@ -70,7 +70,7 @@ object DataSource {
             album = "8 Mile",
             duration = "5:26",
             genre = "Hip Hop",
-            imageResource = R.drawable.user_pic
+            imageResource = R.drawable.lose_yourself
         ),
 
         // Moderner Pop Song für Profil
@@ -81,7 +81,7 @@ object DataSource {
             album = "After Hours",
             duration = "3:20",
             genre = "Pop",
-            imageResource = R.drawable.user_pic
+            imageResource = R.drawable.blinding_lights
         )
     )
 }
