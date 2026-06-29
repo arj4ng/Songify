@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 
 // Baut volle Breite und Größe
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
@@ -37,6 +38,11 @@ import androidx.compose.foundation.layout.padding
 // Baut scrollbare Liste
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+
+// Baut scrollbares Gitter
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items as gridItems
 
 // Macht runde Ecken für Bilder
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -57,6 +63,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 
 // Baut Menü Einträge
+import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 
@@ -99,6 +106,9 @@ import androidx.compose.ui.graphics.Color
 // Setzt Textschnitt
 import androidx.compose.ui.text.font.FontWeight
 
+// Kürzt langen Text
+import androidx.compose.ui.text.style.TextOverflow
+
 // Setzt feste Größen
 import androidx.compose.ui.unit.dp
 
@@ -127,6 +137,9 @@ fun HomeScreen(viewModel: MusicViewModel) {
     // liest Songs automatisch aus ViewModel
     val songs by viewModel.songs.collectAsState()
 
+    // merkt aktuelle Ansicht
+    var isGridView by remember { mutableStateOf(false) }
+
     // zeigt Inhalt auf voller Fläche
     Column(
         modifier = Modifier
@@ -142,13 +155,43 @@ fun HomeScreen(viewModel: MusicViewModel) {
             color = Color(0xFF111111)
         )
 
-        // zeigt Liste aus ViewModel
-        SongList(
-            songs = songs,
-            onDeleteSong = { songId ->
-                viewModel.removeSong(songId = songId)
+        // wechselt zwischen Liste und Gitter
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Button(
+                onClick = {
+                    isGridView = false
+                }
+            ) {
+                Text(text = "Liste")
             }
-        )
+
+            Button(
+                onClick = {
+                    isGridView = true
+                }
+            ) {
+                Text(text = "Gitter")
+            }
+        }
+
+        // zeigt gewählte Ansicht aus ViewModel
+        if (isGridView) {
+            SongGrid(
+                songs = songs,
+                onDeleteSong = { songId ->
+                    viewModel.removeSong(songId = songId)
+                }
+            )
+        } else {
+            SongList(
+                songs = songs,
+                onDeleteSong = { songId ->
+                    viewModel.removeSong(songId = songId)
+                }
+            )
+        }
     }
 }
 
@@ -272,6 +315,124 @@ fun SongListItem(
 }
 
 
+// TODO: ┏━ TASK #1.5 | #608
+// TODO: ┗━ Gridansicht
+
+// baut scrollbares Song Gitter
+@Composable
+fun SongGrid(
+    songs: List<Song>,
+    onDeleteSong: (Int) -> Unit
+) {
+    // zeigt Songs in zwei Spalten
+    LazyVerticalGrid(
+        columns = GridCells.Fixed(2),
+        verticalArrangement = Arrangement.spacedBy(18.dp),
+        horizontalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+        gridItems(songs) { song ->
+            SongGridItem(
+                song = song,
+                onDeleteSong = onDeleteSong
+            )
+        }
+    }
+}
+
+
+// TODO: ┏━ TASK #1.5 | #608
+// TODO: ┗━ Gridansicht
+
+// baut einen Song im Gitter
+@Composable
+fun SongGridItem(
+    song: Song,
+    onDeleteSong: (Int) -> Unit
+) {
+    // merkt ob Menü offen ist
+    var isMenuOpen by remember { mutableStateOf(false) }
+
+    // zeigt Cover und Song Daten untereinander
+    Column(
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        // zeigt Cover quadratisch
+        Image(
+            painter = painterResource(id = song.imageResource),
+            contentDescription = song.title,
+            modifier = Modifier
+                .fillMaxWidth()
+                .aspectRatio(1f)
+                .clip(RoundedCornerShape(8.dp)),
+            contentScale = ContentScale.Crop
+        )
+
+        // zeigt Titel und Menü
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.Top,
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            // zeigt Song Text
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(3.dp)
+            ) {
+                // zeigt Song Titel
+                Text(
+                    text = song.title,
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = Color(0xFF111111),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+
+                // zeigt Künstler
+                Text(
+                    text = song.artist,
+                    fontSize = 13.sp,
+                    color = Color(0xFF777777),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+
+            // öffnet Menü bei Klick
+            IconButton(
+                onClick = {
+                    isMenuOpen = true
+                }
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.MoreVert,
+                    contentDescription = "Mehr Optionen"
+                )
+            }
+
+            // zeigt Menü Aktionen
+            DropdownMenu(
+                expanded = isMenuOpen,
+                onDismissRequest = {
+                    isMenuOpen = false
+                }
+            ) {
+                // löscht Song über Menü
+                DropdownMenuItem(
+                    text = {
+                        Text(text = "Löschen")
+                    },
+                    onClick = {
+                        isMenuOpen = false
+                        onDeleteSong(song.id)
+                    }
+                )
+            }
+        }
+    }
+}
+
+
 // TODO: ┏━ TASK #1.3 | #606
 // TODO: ┗━ Listenansicht
 
@@ -287,6 +448,29 @@ fun SongListPreview() {
                 .padding(20.dp)
         ) {
             SongList(
+                songs = DataSource.songs,
+                onDeleteSong = {}
+            )
+        }
+    }
+}
+
+
+// TODO: ┏━ TASK #1.5 | #608
+// TODO: ┗━ Gridansicht
+
+// zeigt Vorschau vom Song Gitter
+@Preview(showBackground = true, showSystemUi = true)
+@Composable
+fun SongGridPreview() {
+    // zeigt Gitter mit Beispiel Daten
+    MusicAppTheme {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(20.dp)
+        ) {
+            SongGrid(
                 songs = DataSource.songs,
                 onDeleteSong = {}
             )
