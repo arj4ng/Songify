@@ -56,8 +56,20 @@ import androidx.compose.ui.draw.clip
 // Setzt Bild Zuschnitt
 import androidx.compose.ui.layout.ContentScale
 
+// Baut Menü Einträge
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+
+// Baut Icon Schaltfläche
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+
 // Baut sichtbaren Text
 import androidx.compose.material3.Text
+
+// Holt Drei Punkte Icon
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.MoreVert
 
 // Gibt Composable Funktion frei
 import androidx.compose.runtime.Composable
@@ -67,6 +79,13 @@ import androidx.compose.runtime.collectAsState
 
 // Holt Wert aus State
 import androidx.compose.runtime.getValue
+
+// Speichert Zustand in Composable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+
+// Ändert Wert in State
+import androidx.compose.runtime.setValue
 
 // Setzt Ausrichtung
 import androidx.compose.ui.Alignment
@@ -124,34 +143,51 @@ fun HomeScreen(viewModel: MusicViewModel) {
         )
 
         // zeigt Liste aus ViewModel
-        SongList(songs = songs)
+        SongList(
+            songs = songs,
+            onDeleteSong = { songId ->
+                viewModel.removeSong(songId = songId)
+            }
+        )
     }
 }
 
 
-// TODO: ┏━ TASK #1.3 | #606
-// TODO: ┗━ Listenansicht
+// TODO: ┏━ TASK #1.4 | #607
+// TODO: ┗━ In ViewModel Daten ändern
 
 // baut scrollbare Song Liste
 @Composable
-fun SongList(songs: List<Song>) {
+fun SongList(
+    songs: List<Song>,
+    onDeleteSong: (Int) -> Unit
+) {
     // zeigt jeden Song als eigenen Eintrag
     LazyColumn(
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         items(songs) { song ->
-            SongListItem(song = song)
+            SongListItem(
+                song = song,
+                onDeleteSong = onDeleteSong
+            )
         }
     }
 }
 
 
-// TODO: ┏━ TASK #1.3 | #606
-// TODO: ┗━ Listenansicht
+// TODO: ┏━ TASK #1.4 | #607
+// TODO: ┗━ In ViewModel Daten ändern
 
 // baut einen Song Eintrag
 @Composable
-fun SongListItem(song: Song) {
+fun SongListItem(
+    song: Song,
+    onDeleteSong: (Int) -> Unit
+) {
+    // merkt ob Menü offen ist
+    var isMenuOpen by remember { mutableStateOf(false) }
+
     // zeigt Cover und Song Text nebeneinander
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -189,12 +225,49 @@ fun SongListItem(song: Song) {
             )
         }
 
-        // zeigt Song Länge
-        Text(
-            text = song.duration,
-            fontSize = 14.sp,
-            color = Color(0xFF777777)
-        )
+        // zeigt Länge und Menü Aktion
+        Column(
+            horizontalAlignment = Alignment.End,
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            // zeigt Song Länge
+            Text(
+                text = song.duration,
+                fontSize = 14.sp,
+                color = Color(0xFF777777)
+            )
+
+            // öffnet Menü bei Klick
+            IconButton(
+                onClick = {
+                    isMenuOpen = true
+                }
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.MoreVert,
+                    contentDescription = "Mehr Optionen"
+                )
+            }
+
+            // zeigt Menü Aktionen
+            DropdownMenu(
+                expanded = isMenuOpen,
+                onDismissRequest = {
+                    isMenuOpen = false
+                }
+            ) {
+                // löscht Song über Menü
+                DropdownMenuItem(
+                    text = {
+                        Text(text = "Löschen")
+                    },
+                    onClick = {
+                        isMenuOpen = false
+                        onDeleteSong(song.id)
+                    }
+                )
+            }
+        }
     }
 }
 
@@ -213,7 +286,10 @@ fun SongListPreview() {
                 .fillMaxSize()
                 .padding(20.dp)
         ) {
-            SongList(songs = DataSource.songs)
+            SongList(
+                songs = DataSource.songs,
+                onDeleteSong = {}
+            )
         }
     }
 }

@@ -48,4 +48,15 @@ class MusicViewModel : ViewModel() {
 
     // liest UI Song Liste
     val songs: StateFlow<List<Song>> = _songs.asStateFlow()
+
+
+    // TODO: ┏━ TASK #1.4 | #607
+    // TODO: ┗━ In ViewModel Daten ändern
+
+    // löscht Song aus Liste
+    fun removeSong(songId: Int) {
+        _songs.value = _songs.value.filter { song ->
+            song.id != songId
+        }
+    }
 }
