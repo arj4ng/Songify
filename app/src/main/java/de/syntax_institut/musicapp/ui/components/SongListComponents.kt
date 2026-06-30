@@ -66,6 +66,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.MaterialTheme
 
 // Baut Icon Schaltfläche
 import androidx.compose.material3.Icon
@@ -101,7 +102,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 
 // Setzt Textfarbe
-import androidx.compose.ui.graphics.Color
+import androidx.compose.foundation.background
 
 // Setzt Textschnitt
 import androidx.compose.ui.text.font.FontWeight
@@ -147,6 +148,7 @@ fun HomeScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
@@ -163,7 +165,7 @@ fun HomeScreen(
                 text = "Songs",
                 fontSize = 32.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF111111)
+                color = MaterialTheme.colorScheme.onBackground
             )
 
             Button(
@@ -275,14 +277,14 @@ fun SongListItem(
                 text = song.title,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = Color(0xFF111111)
+                color = MaterialTheme.colorScheme.onBackground
             )
 
             // zeigt Künstler und Album
             Text(
                 text = "${song.artist} · ${song.album}",
                 fontSize = 14.sp,
-                color = Color(0xFF777777)
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
 
@@ -295,7 +297,7 @@ fun SongListItem(
             Text(
                 text = song.duration,
                 fontSize = 14.sp,
-                color = Color(0xFF777777)
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
             // öffnet Menü bei Klick
@@ -401,7 +403,7 @@ fun SongGridItem(
                     text = song.title,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color(0xFF111111),
+                    color = MaterialTheme.colorScheme.onBackground,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -410,7 +412,7 @@ fun SongGridItem(
                 Text(
                     text = song.artist,
                     fontSize = 13.sp,
-                    color = Color(0xFF777777),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )

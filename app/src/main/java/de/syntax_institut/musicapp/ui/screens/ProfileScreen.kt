@@ -42,8 +42,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 
 // Gibt Composable frei
@@ -90,7 +92,7 @@ fun ProfileScreen(onBackHome: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFFF6F7FC))
+            .background(MaterialTheme.colorScheme.background)
     ) {
         // zeigt großes Profilbild mit Name
         Box(
@@ -130,7 +132,7 @@ fun ProfileScreen(onBackHome: () -> Unit) {
                     .padding(24.dp),
                 fontSize = 34.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF111827)
+                color = Color.White
             )
         }
 
@@ -149,6 +151,10 @@ fun ProfileScreen(onBackHome: () -> Unit) {
         // zeigt Follow Button
         Button(
             onClick = {},
+            colors = ButtonDefaults.buttonColors(
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary
+            ),
             modifier = Modifier
                 .align(Alignment.CenterHorizontally)
                 .padding(top = 28.dp)
@@ -162,7 +168,7 @@ fun ProfileScreen(onBackHome: () -> Unit) {
             modifier = Modifier.padding(top = 36.dp, start = 24.dp),
             fontSize = 28.sp,
             fontWeight = FontWeight.Bold,
-            color = Color(0xFF111827)
+            color = MaterialTheme.colorScheme.onBackground
         )
 
         // zeigt Genre Chips
@@ -199,13 +205,13 @@ fun ProfileStat(
             text = number,
             fontSize = 26.sp,
             fontWeight = FontWeight.Bold,
-            color = Color(0xFF111827)
+            color = MaterialTheme.colorScheme.onBackground
         )
 
         Text(
             text = label,
             fontSize = 18.sp,
-            color = Color(0xFF6B7280)
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
 }
@@ -221,14 +227,14 @@ fun GenreChip(text: String) {
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(18.dp))
-            .background(Color(0xFFE2E4EC))
+            .background(MaterialTheme.colorScheme.surfaceVariant)
             .padding(horizontal = 24.dp, vertical = 12.dp)
     ) {
         Text(
             text = text,
             fontSize = 18.sp,
             fontWeight = FontWeight.SemiBold,
-            color = Color(0xFF4B5563)
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
 }
