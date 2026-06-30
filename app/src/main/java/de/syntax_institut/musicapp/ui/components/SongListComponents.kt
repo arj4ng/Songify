@@ -133,7 +133,10 @@ import de.syntax_institut.musicapp.ui.theme.MusicAppTheme
 
 // baut Startseite mit Song Liste
 @Composable
-fun HomeScreen(viewModel: MusicViewModel) {
+fun HomeScreen(
+    viewModel: MusicViewModel,
+    onOpenProfile: () -> Unit
+) {
     // liest Songs automatisch aus ViewModel
     val songs by viewModel.songs.collectAsState()
 
@@ -147,13 +150,28 @@ fun HomeScreen(viewModel: MusicViewModel) {
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        // zeigt Titel für Liste
-        Text(
-            text = "Songs",
-            fontSize = 32.sp,
-            fontWeight = FontWeight.Bold,
-            color = Color(0xFF111111)
-        )
+        // TODO: ┏━ TASK #2.2 | #614
+        // TODO: ┗━ Home / Profil Screens
+
+        // zeigt Titel und Profil Navigation
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = "Songs",
+                fontSize = 32.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color(0xFF111111)
+            )
+
+            Button(
+                onClick = onOpenProfile
+            ) {
+                Text(text = "Profil")
+            }
+        }
 
         // wechselt zwischen Liste und Gitter
         Row(
