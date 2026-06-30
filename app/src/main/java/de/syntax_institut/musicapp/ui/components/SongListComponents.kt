@@ -1,5 +1,8 @@
 package de.syntax_institut.musicapp.ui.components
 
+// Holt Nachtmodus für Preview
+import android.content.res.Configuration
+
 // app/src/main/java/de/syntax_institut/musicapp/ui/components/SongListComponents.kt
 // SongListComponents
 //
@@ -465,6 +468,35 @@ fun SongListPreview() {
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .background(MaterialTheme.colorScheme.background)
+                .padding(20.dp)
+        ) {
+            SongList(
+                songs = DataSource.songs,
+                onDeleteSong = {}
+            )
+        }
+    }
+}
+
+
+// TODO: ┏━ TASK #2.5 | #617
+// TODO: ┗━ Theme einstellen
+
+// zeigt dunkle Vorschau von Song Liste
+@Preview(
+    showBackground = true,
+    showSystemUi = false,
+    uiMode = Configuration.UI_MODE_NIGHT_YES
+)
+@Composable
+fun SongListDarkPreview() {
+    // zeigt Liste im Nachtmodus
+    MusicAppTheme(darkTheme = true) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.background)
                 .padding(20.dp)
         ) {
             SongList(
@@ -488,6 +520,35 @@ fun SongGridPreview() {
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .background(MaterialTheme.colorScheme.background)
+                .padding(20.dp)
+        ) {
+            SongGrid(
+                songs = DataSource.songs,
+                onDeleteSong = {}
+            )
+        }
+    }
+}
+
+
+// TODO: ┏━ TASK #2.5 | #617
+// TODO: ┗━ Theme einstellen
+
+// zeigt dunkle Vorschau vom Song Gitter
+@Preview(
+    showBackground = true,
+    showSystemUi = false,
+    uiMode = Configuration.UI_MODE_NIGHT_YES
+)
+@Composable
+fun SongGridDarkPreview() {
+    // zeigt Gitter im Nachtmodus
+    MusicAppTheme(darkTheme = true) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.background)
                 .padding(20.dp)
         ) {
             SongGrid(

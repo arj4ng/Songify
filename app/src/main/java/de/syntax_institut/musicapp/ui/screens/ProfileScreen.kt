@@ -1,5 +1,8 @@
 package de.syntax_institut.musicapp.ui.screens
 
+// Holt Nachtmodus für Preview
+import android.content.res.Configuration
+
 // app/src/main/java/de/syntax_institut/musicapp/ui/screens/ProfileScreen.kt
 // ProfileScreen
 //
@@ -249,6 +252,24 @@ fun GenreChip(text: String) {
 fun ProfileScreenPreview() {
     // zeigt Profil mit Theme
     MusicAppTheme {
+        ProfileScreen(onBackHome = {})
+    }
+}
+
+
+// TODO: ┏━ TASK #2.5 | #617
+// TODO: ┗━ Theme einstellen
+
+// zeigt dunkle Vorschau vom Profil
+@Preview(
+    showBackground = true,
+    showSystemUi = true,
+    uiMode = Configuration.UI_MODE_NIGHT_YES
+)
+@Composable
+fun ProfileScreenDarkPreview() {
+    // zeigt Profil im Nachtmodus
+    MusicAppTheme(darkTheme = true) {
         ProfileScreen(onBackHome = {})
     }
 }
