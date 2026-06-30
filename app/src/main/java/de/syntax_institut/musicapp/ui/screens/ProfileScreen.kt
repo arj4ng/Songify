@@ -38,8 +38,12 @@ import androidx.compose.foundation.layout.padding
 // Macht Formen rund
 import androidx.compose.foundation.shape.RoundedCornerShape
 
-// Baut Button und Text
+// Baut Button, Icon und Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 
 // Gibt Composable frei
@@ -101,6 +105,23 @@ fun ProfileScreen(onBackHome: () -> Unit) {
                 contentScale = ContentScale.Crop
             )
 
+            // TODO: ┏━ TASK #2.4 | #616
+            // TODO: ┗━ Zurückbutton
+
+            // navigiert zurück zur Startseite
+            IconButton(
+                onClick = onBackHome,
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .padding(top = 22.dp, start = 16.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                    contentDescription = "Zurück",
+                    tint = Color.White
+                )
+            }
+
             // zeigt Künstlernamen auf Bild
             Text(
                 text = "DJ Syntax",
@@ -156,15 +177,6 @@ fun ProfileScreen(onBackHome: () -> Unit) {
             GenreChip(text = "Hip-Hop")
         }
 
-        // geht zurück zur Startseite
-        Button(
-            onClick = onBackHome,
-            modifier = Modifier
-                .align(Alignment.CenterHorizontally)
-                .padding(top = 36.dp)
-        ) {
-            Text(text = "Zurück")
-        }
     }
 }
 

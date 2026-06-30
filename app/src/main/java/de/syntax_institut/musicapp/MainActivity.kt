@@ -34,22 +34,14 @@ import androidx.activity.compose.setContent
 // Nutzt ganze Bildschirmfläche
 import androidx.activity.enableEdgeToEdge
 
-// Holt Startseite
-import de.syntax_institut.musicapp.ui.components.HomeScreen
-
-// Holt Profilseite
-import de.syntax_institut.musicapp.ui.screens.ProfileScreen
+// Holt App Start Navigation
+import de.syntax_institut.musicapp.ui.navigation.AppStart
 
 // Holt ViewModel für Songs
 import de.syntax_institut.musicapp.ui.MusicViewModel
 
 // Holt App Theme
 import de.syntax_institut.musicapp.ui.theme.MusicAppTheme
-
-// Baut Navigation
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
-import androidx.navigation.compose.rememberNavController
 
 class MainActivity : ComponentActivity() {
     // TODO: ┏━ TASK #1.3 | #606
@@ -63,36 +55,11 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MusicAppTheme {
-                // TODO: ┏━ TASK #2.2 | #614
-                // TODO: ┗━ Home / Profil Screens
+                // TODO: ┏━ TASK #2.3 | #615
+                // TODO: ┗━ Navigation
 
-                // merkt Navigation zwischen Screens
-                val navController = rememberNavController()
-
-                // zeigt Navigation mit Startseite
-                NavHost(
-                    navController = navController,
-                    startDestination = "home"
-                ) {
-                    // zeigt Home Screen
-                    composable("home") {
-                        HomeScreen(
-                            viewModel = viewModel,
-                            onOpenProfile = {
-                                navController.navigate("profile")
-                            }
-                        )
-                    }
-
-                    // zeigt Profil Screen
-                    composable("profile") {
-                        ProfileScreen(
-                            onBackHome = {
-                                navController.popBackStack()
-                            }
-                        )
-                    }
-                }
+                // startet Navigation der App
+                AppStart(viewModel = viewModel)
             }
         }
     }
