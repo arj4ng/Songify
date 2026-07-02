@@ -26,6 +26,7 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
 
 // Holt Startseite
 import de.syntax_institut.musicapp.ui.components.HomeScreen
@@ -35,6 +36,12 @@ import de.syntax_institut.musicapp.ui.MusicViewModel
 
 // Holt Profilseite
 import de.syntax_institut.musicapp.ui.screens.ProfileScreen
+
+// Holt Abspiel Screen
+import de.syntax_institut.musicapp.ui.screens.PlayScreen
+
+// Holt Song Modell
+import de.syntax_institut.musicapp.data.Song
 
 // Macht Route serialisierbar
 import kotlinx.serialization.Serializable
@@ -54,6 +61,22 @@ object HomeRoute
 // Route für Profil Screen
 @Serializable
 object ProfileRoute
+
+
+// TODO: ┏━ TASK #3.1 | #620
+// TODO: ┗━ Navhost anpassen
+
+// Route für Abspiel Screen mit Song Daten
+@Serializable
+data class PlayerRoute(
+    val id: Int,
+    val title: String,
+    val artist: String,
+    val album: String,
+    val duration: String,
+    val genre: String,
+    val imageResource: Int
+)
 
 
 // TODO: ┏━ TASK #2.3 | #615
@@ -86,6 +109,26 @@ fun AppStart(viewModel: MusicViewModel) {
                 onBackHome = {
                     navController.popBackStack()
                 }
+            )
+        }
+
+        // TODO: ┏━ TASK #3.1 | #620
+        // TODO: ┗━ Navhost anpassen
+
+        // zeigt Abspiel Screen mit Song Daten
+        composable<PlayerRoute> { backStackEntry ->
+            val playerRoute = backStackEntry.toRoute<PlayerRoute>()
+
+            PlayScreen(
+                song = Song(
+                    id = playerRoute.id,
+                    title = playerRoute.title,
+                    artist = playerRoute.artist,
+                    album = playerRoute.album,
+                    duration = playerRoute.duration,
+                    genre = playerRoute.genre,
+                    imageResource = playerRoute.imageResource
+                )
             )
         }
     }
