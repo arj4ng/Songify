@@ -26,7 +26,7 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.toRoute
+import androidx.lifecycle.viewmodel.compose.viewModel
 
 // Holt Startseite
 import de.syntax_institut.musicapp.ui.components.HomeScreen
@@ -34,14 +34,14 @@ import de.syntax_institut.musicapp.ui.components.HomeScreen
 // Holt ViewModel für Songs
 import de.syntax_institut.musicapp.ui.MusicViewModel
 
+// Holt ViewModel für Player
+import de.syntax_institut.musicapp.ui.PlayViewModel
+
 // Holt Profilseite
 import de.syntax_institut.musicapp.ui.screens.ProfileScreen
 
 // Holt Abspiel Screen
 import de.syntax_institut.musicapp.ui.screens.PlayScreen
-
-// Holt Song Modell
-import de.syntax_institut.musicapp.data.Song
 
 // Macht Route serialisierbar
 import kotlinx.serialization.Serializable
@@ -99,6 +99,19 @@ fun AppStart(viewModel: MusicViewModel) {
                 viewModel = viewModel,
                 onOpenProfile = {
                     navController.navigate(ProfileRoute)
+                },
+                onOpenSong = { song ->
+                    navController.navigate(
+                        PlayerRoute(
+                            id = song.id,
+                            title = song.title,
+                            artist = song.artist,
+                            album = song.album,
+                            duration = song.duration,
+                            genre = song.genre,
+                            imageResource = song.imageResource
+                        )
+                    )
                 }
             )
         }
@@ -116,20 +129,10 @@ fun AppStart(viewModel: MusicViewModel) {
         // TODO: ┗━ Navhost anpassen
 
         // zeigt Abspiel Screen mit Song Daten
-        composable<PlayerRoute> { backStackEntry ->
-            val playerRoute = backStackEntry.toRoute<PlayerRoute>()
+        composable<PlayerRoute> {
+            val playViewModel: PlayViewModel = viewModel()
 
-            PlayScreen(
-                song = Song(
-                    id = playerRoute.id,
-                    title = playerRoute.title,
-                    artist = playerRoute.artist,
-                    album = playerRoute.album,
-                    duration = playerRoute.duration,
-                    genre = playerRoute.genre,
-                    imageResource = playerRoute.imageResource
-                )
-            )
+            PlayScreen(song = playViewModel.song)
         }
     }
 }

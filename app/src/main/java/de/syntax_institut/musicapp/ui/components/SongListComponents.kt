@@ -50,6 +50,9 @@ import androidx.compose.foundation.lazy.grid.items as gridItems
 // Macht runde Ecken für Bilder
 import androidx.compose.foundation.shape.RoundedCornerShape
 
+// Macht Songs klickbar
+import androidx.compose.foundation.clickable
+
 // Zeigt Bilder an
 import androidx.compose.foundation.Image
 
@@ -139,7 +142,8 @@ import de.syntax_institut.musicapp.ui.theme.MusicAppTheme
 @Composable
 fun HomeScreen(
     viewModel: MusicViewModel,
-    onOpenProfile: () -> Unit
+    onOpenProfile: () -> Unit,
+    onOpenSong: (Song) -> Unit
 ) {
     // liest Songs automatisch aus ViewModel
     val songs by viewModel.songs.collectAsState()
@@ -203,6 +207,7 @@ fun HomeScreen(
         if (isGridView) {
             SongGrid(
                 songs = songs,
+                onOpenSong = onOpenSong,
                 onDeleteSong = { songId ->
                     viewModel.removeSong(songId = songId)
                 }
@@ -210,6 +215,7 @@ fun HomeScreen(
         } else {
             SongList(
                 songs = songs,
+                onOpenSong = onOpenSong,
                 onDeleteSong = { songId ->
                     viewModel.removeSong(songId = songId)
                 }
@@ -226,6 +232,7 @@ fun HomeScreen(
 @Composable
 fun SongList(
     songs: List<Song>,
+    onOpenSong: (Song) -> Unit,
     onDeleteSong: (Int) -> Unit
 ) {
     // zeigt jeden Song als eigenen Eintrag
@@ -235,6 +242,7 @@ fun SongList(
         items(songs) { song ->
             SongListItem(
                 song = song,
+                onOpenSong = onOpenSong,
                 onDeleteSong = onDeleteSong
             )
         }
@@ -249,6 +257,7 @@ fun SongList(
 @Composable
 fun SongListItem(
     song: Song,
+    onOpenSong: (Song) -> Unit,
     onDeleteSong: (Int) -> Unit
 ) {
     // merkt ob Menü offen ist
@@ -256,7 +265,11 @@ fun SongListItem(
 
     // zeigt Cover und Song Text nebeneinander
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable {
+                onOpenSong(song)
+            },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp)
     ) {
@@ -345,6 +358,7 @@ fun SongListItem(
 @Composable
 fun SongGrid(
     songs: List<Song>,
+    onOpenSong: (Song) -> Unit,
     onDeleteSong: (Int) -> Unit
 ) {
     // zeigt Songs in zwei Spalten
@@ -356,6 +370,7 @@ fun SongGrid(
         gridItems(songs) { song ->
             SongGridItem(
                 song = song,
+                onOpenSong = onOpenSong,
                 onDeleteSong = onDeleteSong
             )
         }
@@ -370,6 +385,7 @@ fun SongGrid(
 @Composable
 fun SongGridItem(
     song: Song,
+    onOpenSong: (Song) -> Unit,
     onDeleteSong: (Int) -> Unit
 ) {
     // merkt ob Menü offen ist
@@ -377,6 +393,9 @@ fun SongGridItem(
 
     // zeigt Cover und Song Daten untereinander
     Column(
+        modifier = Modifier.clickable {
+            onOpenSong(song)
+        },
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         // zeigt Cover quadratisch
@@ -473,6 +492,7 @@ fun SongListPreview() {
         ) {
             SongList(
                 songs = DataSource.songs,
+                onOpenSong = {},
                 onDeleteSong = {}
             )
         }
@@ -501,6 +521,7 @@ fun SongListDarkPreview() {
         ) {
             SongList(
                 songs = DataSource.songs,
+                onOpenSong = {},
                 onDeleteSong = {}
             )
         }
@@ -525,6 +546,7 @@ fun SongGridPreview() {
         ) {
             SongGrid(
                 songs = DataSource.songs,
+                onOpenSong = {},
                 onDeleteSong = {}
             )
         }
@@ -553,6 +575,7 @@ fun SongGridDarkPreview() {
         ) {
             SongGrid(
                 songs = DataSource.songs,
+                onOpenSong = {},
                 onDeleteSong = {}
             )
         }
