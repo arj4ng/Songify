@@ -33,6 +33,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 
 // Baut Innenabstand
@@ -72,7 +73,9 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 
 // Baut Icon Schaltfläche
 import androidx.compose.material3.Icon
@@ -83,7 +86,9 @@ import androidx.compose.material3.Text
 
 // Holt Drei Punkte Icon
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.PlayArrow
 
 // Gibt Composable Funktion frei
 import androidx.compose.runtime.Composable
@@ -148,6 +153,9 @@ fun HomeScreen(
     // liest Songs automatisch aus ViewModel
     val songs by viewModel.songs.collectAsState()
 
+    // liest aktuellen Song für Mini Player
+    val currentSong by viewModel.currentSong.collectAsState()
+
     // merkt aktuelle Ansicht
     var isGridView by remember { mutableStateOf(false) }
 
@@ -207,7 +215,10 @@ fun HomeScreen(
         if (isGridView) {
             SongGrid(
                 songs = songs,
-                onOpenSong = onOpenSong,
+                onOpenSong = { song ->
+                    viewModel.setCurrentSong(song)
+                    onOpenSong(song)
+                },
                 onDeleteSong = { songId ->
                     viewModel.removeSong(songId = songId)
                 }
@@ -215,10 +226,116 @@ fun HomeScreen(
         } else {
             SongList(
                 songs = songs,
-                onOpenSong = onOpenSong,
+                onOpenSong = { song ->
+                    viewModel.setCurrentSong(song)
+                    onOpenSong(song)
+                },
                 onDeleteSong = { songId ->
                     viewModel.removeSong(songId = songId)
                 }
+            )
+        }
+
+        // TODO: ┏━ TASK #3.5 | #622
+        // TODO: ┗━ Bottom Play Composable
+
+        // zeigt minimierten Player
+        BottomPlayBar(
+            song = currentSong,
+            onOpenPlayer = {
+                onOpenSong(currentSong)
+            }
+        )
+    }
+}
+
+
+// TODO: ┏━ TASK #3.5 | #622
+// TODO: ┗━ Bottom Play Composable
+
+// baut minimierten Player
+@Composable
+fun BottomPlayBar(
+    song: Song,
+    onOpenPlayer: () -> Unit
+) {
+    // zeigt Mini Player als klickbare Leiste
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable {
+                onOpenPlayer()
+            },
+        shape = RoundedCornerShape(18.dp),
+        color = MaterialTheme.colorScheme.surfaceVariant
+    ) {
+        Column {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                // zeigt kleines Cover
+                Image(
+                    painter = painterResource(id = song.imageResource),
+                    contentDescription = song.title,
+                    modifier = Modifier
+                        .size(54.dp)
+                        .clip(RoundedCornerShape(10.dp)),
+                    contentScale = ContentScale.Crop
+                )
+
+                // zeigt Song Infos
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(3.dp)
+                ) {
+                    Text(
+                        text = song.title,
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onBackground,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+
+                    Text(
+                        text = song.artist,
+                        fontSize = 13.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+
+                // zeigt Plus Aktion
+                Icon(
+                    imageVector = Icons.Filled.Add,
+                    contentDescription = "Hinzufügen",
+                    tint = MaterialTheme.colorScheme.onBackground,
+                    modifier = Modifier.size(30.dp)
+                )
+
+                // zeigt Play Aktion
+                Icon(
+                    imageVector = Icons.Filled.PlayArrow,
+                    contentDescription = "Abspielen",
+                    tint = MaterialTheme.colorScheme.onBackground,
+                    modifier = Modifier.size(38.dp)
+                )
+            }
+
+            // zeigt kleinen Fortschritt
+            LinearProgressIndicator(
+                progress = { 0.2f },
+                modifier = Modifier
+                    .padding(horizontal = 12.dp)
+                    .fillMaxWidth()
+                    .height(3.dp),
+                color = MaterialTheme.colorScheme.primary,
+                trackColor = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
     }
@@ -500,6 +617,29 @@ fun SongListPreview() {
 }
 
 
+// TODO: ┏━ TASK #3.5 | #622
+// TODO: ┗━ Bottom Play Composable
+
+// zeigt Vorschau vom Mini Player
+@Preview(showBackground = true)
+@Composable
+fun BottomPlayBarPreview() {
+    // zeigt Mini Player mit Beispiel Song
+    MusicAppTheme {
+        Column(
+            modifier = Modifier
+                .background(MaterialTheme.colorScheme.background)
+                .padding(20.dp)
+        ) {
+            BottomPlayBar(
+                song = DataSource.songs[0],
+                onOpenPlayer = {}
+            )
+        }
+    }
+}
+
+
 // TODO: ┏━ TASK #2.5 | #617
 // TODO: ┗━ Theme einstellen
 
@@ -523,6 +663,32 @@ fun SongListDarkPreview() {
                 songs = DataSource.songs,
                 onOpenSong = {},
                 onDeleteSong = {}
+            )
+        }
+    }
+}
+
+
+// TODO: ┏━ TASK #3.5 | #622
+// TODO: ┗━ Bottom Play Composable
+
+// zeigt dunkle Vorschau vom Mini Player
+@Preview(
+    showBackground = true,
+    uiMode = Configuration.UI_MODE_NIGHT_YES
+)
+@Composable
+fun BottomPlayBarDarkPreview() {
+    // zeigt Mini Player im Nachtmodus
+    MusicAppTheme(darkTheme = true) {
+        Column(
+            modifier = Modifier
+                .background(MaterialTheme.colorScheme.background)
+                .padding(20.dp)
+        ) {
+            BottomPlayBar(
+                song = DataSource.songs[0],
+                onOpenPlayer = {}
             )
         }
     }

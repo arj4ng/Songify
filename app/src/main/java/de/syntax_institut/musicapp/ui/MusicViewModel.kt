@@ -49,6 +49,15 @@ class MusicViewModel : ViewModel() {
     // liest UI Song Liste
     val songs: StateFlow<List<Song>> = _songs.asStateFlow()
 
+    // TODO: ┏━ TASK #3.5 | #622
+    // TODO: ┗━ Bottom Play Composable
+
+    // darf nur ViewModel aktuellen Song ändern
+    private val _currentSong = MutableStateFlow(DataSource.songs.first())
+
+    // liest UI aktuellen Song
+    val currentSong: StateFlow<Song> = _currentSong.asStateFlow()
+
 
     // TODO: ┏━ TASK #1.4 | #607
     // TODO: ┗━ In ViewModel Daten ändern
@@ -58,5 +67,14 @@ class MusicViewModel : ViewModel() {
         _songs.value = _songs.value.filter { song ->
             song.id != songId
         }
+    }
+
+
+    // TODO: ┏━ TASK #3.5 | #622
+    // TODO: ┗━ Bottom Play Composable
+
+    // setzt aktuellen Song für Mini Player
+    fun setCurrentSong(song: Song) {
+        _currentSong.value = song
     }
 }
