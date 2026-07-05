@@ -26,6 +26,7 @@ import android.content.res.Configuration
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 
@@ -33,6 +34,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 
@@ -40,6 +42,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 
 // Holt Player Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.SkipNext
@@ -97,108 +100,133 @@ import de.syntax_institut.musicapp.ui.theme.MusicAppTheme
 
 // baut Abspiel Screen
 @Composable
-fun PlayScreen(song: Song) {
+fun PlayScreen(
+    song: Song,
+    onDismiss: () -> Unit = {}
+) {
     // merkt aktuellen Fortschritt
     var progress by remember { mutableFloatStateOf(0.4f) }
 
-    // zeigt Player Inhalt
-    Column(
+    // legt Button über Player Inhalt
+    Box(
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .padding(horizontal = 28.dp, vertical = 42.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.SpaceBetween
+            .padding(horizontal = 28.dp, vertical = 42.dp)
     ) {
-        // zeigt Song Cover
-        Image(
-            painter = painterResource(id = song.imageResource),
-            contentDescription = song.title,
+        // zeigt Zurück Button
+        IconButton(
+            onClick = onDismiss,
             modifier = Modifier
-                .fillMaxWidth()
-                .aspectRatio(1f)
-                .clip(RoundedCornerShape(26.dp)),
-            contentScale = ContentScale.Crop
-        )
-
-        // zeigt Titel und Künstler
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+                .align(Alignment.TopStart)
+                .offset(x = (-8).dp, y = (-12).dp)
         ) {
-            Text(
-                text = song.title,
-                fontSize = 28.sp,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onBackground
-            )
-
-            Text(
-                text = "${song.artist} · ${song.album}",
-                fontSize = 18.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                contentDescription = "Schließen",
+                tint = MaterialTheme.colorScheme.onBackground,
+                modifier = Modifier.size(34.dp)
             )
         }
 
-        // zeigt Fortschritt und Zeiten
+        // zeigt Player Inhalt
         Column(
-            modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(top = 50.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.SpaceBetween
         ) {
-            Slider(
-                value = progress,
-                onValueChange = { newProgress ->
-                    progress = newProgress
-                }
+            // zeigt Song Cover
+            Image(
+                painter = painterResource(id = song.imageResource),
+                contentDescription = song.title,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .aspectRatio(1f)
+                    .clip(RoundedCornerShape(26.dp)),
+                contentScale = ContentScale.Crop
             )
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
+            // zeigt Titel und Künstler
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Text(
-                    text = "0:00",
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    text = song.title,
+                    fontSize = 28.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onBackground
                 )
 
                 Text(
-                    text = song.duration,
+                    text = "${song.artist} · ${song.album}",
+                    fontSize = 18.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-        }
 
-        // zeigt Player Buttons
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceEvenly,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            IconButton(onClick = {}) {
-                Icon(
-                    imageVector = Icons.Filled.SkipPrevious,
-                    contentDescription = "Vorheriger Song",
-                    tint = MaterialTheme.colorScheme.onBackground,
-                    modifier = Modifier.size(42.dp)
+            // zeigt Fortschritt und Zeiten
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Slider(
+                    value = progress,
+                    onValueChange = { newProgress ->
+                        progress = newProgress
+                    }
                 )
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(
+                        text = "0:00",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+
+                    Text(
+                        text = song.duration,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
 
-            IconButton(onClick = {}) {
-                Icon(
-                    imageVector = Icons.Filled.PlayArrow,
-                    contentDescription = "Abspielen",
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(72.dp)
-                )
-            }
+            // zeigt Player Buttons
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceEvenly,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                IconButton(onClick = {}) {
+                    Icon(
+                        imageVector = Icons.Filled.SkipPrevious,
+                        contentDescription = "Vorheriger Song",
+                        tint = MaterialTheme.colorScheme.onBackground,
+                        modifier = Modifier.size(42.dp)
+                    )
+                }
 
-            IconButton(onClick = {}) {
-                Icon(
-                    imageVector = Icons.Filled.SkipNext,
-                    contentDescription = "Nächster Song",
-                    tint = MaterialTheme.colorScheme.onBackground,
-                    modifier = Modifier.size(42.dp)
-                )
+                IconButton(onClick = {}) {
+                    Icon(
+                        imageVector = Icons.Filled.PlayArrow,
+                        contentDescription = "Abspielen",
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(72.dp)
+                    )
+                }
+
+                IconButton(onClick = {}) {
+                    Icon(
+                        imageVector = Icons.Filled.SkipNext,
+                        contentDescription = "Nächster Song",
+                        tint = MaterialTheme.colorScheme.onBackground,
+                        modifier = Modifier.size(42.dp)
+                    )
+                }
             }
         }
     }

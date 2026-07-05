@@ -153,9 +153,6 @@ fun HomeScreen(
     // liest Songs automatisch aus ViewModel
     val songs by viewModel.songs.collectAsState()
 
-    // liest aktuellen Song für Mini Player
-    val currentSong by viewModel.currentSong.collectAsState()
-
     // merkt aktuelle Ansicht
     var isGridView by remember { mutableStateOf(false) }
 
@@ -235,17 +232,6 @@ fun HomeScreen(
                 }
             )
         }
-
-        // TODO: ┏━ TASK #3.5 | #622
-        // TODO: ┗━ Bottom Play Composable
-
-        // zeigt minimierten Player
-        BottomPlayBar(
-            song = currentSong,
-            onOpenPlayer = {
-                onOpenSong(currentSong)
-            }
-        )
     }
 }
 
